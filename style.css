@@ -1,0 +1,97 @@
+body{
+    background-color: #0C0F20;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.list{
+    width: 1500px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 450px;
+    gap: 50px;
+}
+.list .item img{
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.list .item:hover img{
+    transform: scale(1.2);
+}
+.list .item{
+    color: #c7c3c3;
+    font-family: Poppins;
+    position: relative;
+    transition: 0.5s;
+}
+.list .item .content{
+    position: absolute;
+    bottom: 0;
+    color: #773931;
+    padding: 20px;
+    /* background: #0c0f2080; */
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.5s;
+}
+.list .item:hover .content{
+    opacity: 1;
+    transform: translateY(0);
+}
+.list:hover .item:not(:hover){
+    filter: blur(8px);
+}
+
+/* =========TM========== */
+.tag{
+  position: relative;
+  bottom: 10%;
+  cursor: pointer;
+  margin-left: 20px;
+  padding: 10px;
+  color: #00051b3f;
+  transition: 0.7s ease-out;
+  /* width: 500px; */
+}
+.tag a{
+ text-decoration: none;
+ color: #313857; 
+ font-family: monospace;
+}
+.tag:hover{
+ color: #313857;
+}
+.tag a:hover{
+  color: #fff;
+}
+.tag p::before{
+  content: "";
+  position: absolute;
+  top: 49px;
+  left: 1px;
+  width: 30px;
+  height: 3px;
+  background-color: #b1b1b1;
+  border: 1px solid #b1b1b1;
+  z-index: 2;
+}
+.tag p::after{
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 1px;
+  width: 30px;
+  height: 2px;
+  background-color: #fff;
+  bottom: 5px;
+  transition: 0.9s;
+}
+.tag p:hover::after{
+ width: 120px; 
+ background-color: #313857;
+}
